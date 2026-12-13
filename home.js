@@ -83,10 +83,10 @@ function roomFrame(){
   const r=room.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   const p=cl(-r.top/(r.height-innerHeight));
   amb.forEach((im,i)=>im.style.opacity=i?cl((p-keys[i]+.1)/.16):1);
-  const on=L.warm((p-.5)/.08),night=cl((p-.7)/.14),I=dim.value/100,g=(on*I)**.45;
-  // the layers add in screen space, so a power curve stands in for dimming in linear light
+  const on=L.warm((p-.5)/.08),night=cl((p-.7)/.14),I=dim.value/100,g=on*Math.min(1,I*5);
+  // the lit frames crossfade over the room as the globes come on; the dimmer lowers their light and warms it, as a real dimmed bulb does
   la.style.opacity=g*(1-night);lb.style.opacity=g*night;
-  la.style.filter=lb.style.filter=`saturate(${1+(1-I)*.9}) hue-rotate(${-(1-I)*9}deg)`;
+  const k=Math.min(1,(1-I)*1.6);la.style.filter=lb.style.filter=`brightness(${.12+.88*I**.8}) sepia(${.9*k}) saturate(${1+1.4*k}) hue-rotate(${-12*k}deg)`;
   // the camera starts close on the globes and pulls back; the day is washed out, the night is warm
   const z=L.still?1:lerp(1.75,1,ease(cl(p/.62)));
   frame.style.transform=`scale(${z})`;frame.style.filter=`saturate(${lerp(.5,1.08,cl(p/.6))}) contrast(1.06)`;
