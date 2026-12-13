@@ -66,7 +66,7 @@ h2.disp{font-size:clamp(38px,6vw,88px);margin:0}
 @keyframes hzoom{from{transform:scale(1.08);opacity:0}22%{opacity:1}to{transform:none;opacity:1}}
 @media(max-aspect-ratio:1/1){.hbg img{object-position:68% 50%}.hbg::before{content:"";position:absolute;inset:0 0 auto;height:52%;z-index:1;background:linear-gradient(var(--bg) 0,var(--bg) 28%,transparent);opacity:.82;transition:background .8s}}
 @media(prefers-reduced-motion:reduce){.hbg{animation:none}}
-.hline{position:absolute;left:0;right:0;text-align:center;padding:0 24px;margin:0;font:italic 400 clamp(32px,3.8vw,62px)/1 "Instrument Serif",serif;letter-spacing:-.01em;color:var(--ink);text-shadow:0 0 30px var(--bg);opacity:0;transition:opacity 1.4s ease .2s}
+.hline{position:absolute;left:0;right:0;text-align:center;padding:0 24px;margin:0;font-size:clamp(17px,1.45vw,20px);font-weight:500;color:var(--ink);text-shadow:0 0 30px var(--bg);opacity:0;transition:opacity 1.4s ease .2s}
 .hero.ready .hline,.hero.ready .hfoot{opacity:1}
 .hfoot{position:absolute;left:var(--gut);right:var(--gut);bottom:max(26px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;font-size:14px;font-weight:500;color:var(--ink);text-shadow:0 0 18px var(--bg);opacity:0;transition:opacity 1.4s ease .6s}
 .hfoot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:flex-end}
@@ -267,6 +267,3 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .ihead{margin:0;font:300 clamp(40px,6.2vw,96px)/1.02 "Red Hat Display",sans-serif;letter-spacing:-.035em}
 .isub{margin:30px auto 0;max-width:42ch;font-size:clamp(17px,1.4vw,19px);line-height:1.55}
 
-/* the serif voice: the hero byline and the chapter headings */
-.ihead,.fcap h2{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.02em}
-.ihead em,.fcap h2 em{font-style:italic}
