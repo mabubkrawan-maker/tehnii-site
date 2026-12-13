@@ -15,7 +15,7 @@ function layout(){
   word={x:wide?Math.max(W*.06,W*.33-(tw+dotR*2.4)/2):(W-tw-dotR*2.4)/2,y:wide?H*.5+fs*.3:H*.27,w:tw};
   home={x:word.x+tw+dotR*1.55,y:word.y-fs*.53};
   Rset=home.y+10;if(!R)p={x:home.x,y:-10};
-  hline.style.top=(word.y+fs*.34)+'px';Object.assign(hline.style,wide?{left:word.x+'px',right:'auto',textAlign:'left',padding:'0'}:{left:'0',right:'0',textAlign:'center',padding:'0 24px'});
+  hline.style.top=(word.y+fs*.34)+'px';Object.assign(hline.style,{left:'auto',right:(W-word.x-word.w)+'px',textAlign:'right',padding:'0'});
 }
 document.fonts.load(FONT(100)).then(layout);layout();new ResizeObserver(layout).observe(cv);
 const at=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
