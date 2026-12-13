@@ -178,3 +178,9 @@ addEventListener('scroll',()=>requestAnimationFrame(storyFrame),{passive:true});
 // workshop film plays only while on screen, and not at all for reduced motion
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.2});document.querySelectorAll('#wfilm,.proc video').forEach(v=>vo.observe(v))}
 }
+
+// ===== more rooms: the lamp comes on as each room crosses the middle of the screen =====
+{const mrs=[...document.querySelectorAll('.mr')];
+ const f=()=>mrs.forEach(m=>{const r=m.querySelector('.mrimg').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+   const p=Math.min(1,Math.max(0,(innerHeight*.78-r.top)/(innerHeight*.55)));m.querySelector('.mrn').style.opacity=L.still?1:p;m.classList.toggle('lit',p>.5)});
+ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}

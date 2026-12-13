@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Red+Hat+Display:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.dataset.mode=localStorage.getItem('tehnii-mode')||'day'</script>
-<link rel="stylesheet" href="s.css?v=6">
+<link rel="stylesheet" href="s.css?v=7">
 </head>
 <body>
 <nav class="nav hide-logo" id="nav" aria-label="Main">
@@ -25,8 +25,8 @@
 <main>
 <section class="hero" id="top" aria-label="tehnii">
   <div class="hbg" aria-hidden="true">
-    <img id="hday" src="img/hero-day.jpg" srcset="img/hero-day-s.jpg 1344w, img/hero-day.jpg 2400w" sizes="100vw" alt="" fetchpriority="high">
-    <img id="hnight" src="img/hero-night.jpg" srcset="img/hero-night-s.jpg 1344w, img/hero-night.jpg 2400w" sizes="100vw" alt="">
+    <img id="hday" src="img/hero-day.jpg?v=2" srcset="img/hero-day-s.jpg?v=2 1344w, img/hero-day.jpg?v=2 2400w" sizes="100vw" alt="" fetchpriority="high">
+    <img id="hnight" src="img/hero-night.jpg?v=2" srcset="img/hero-night-s.jpg?v=2 1344w, img/hero-night.jpg?v=2 2400w" sizes="100vw" alt="">
   </div>
   <canvas id="hc" aria-hidden="true"></canvas>
   <h1 class="sr">tehnii by Umer Khan, custom lamps and light installations</h1>
@@ -61,6 +61,21 @@
   </div>
 </section>
 
+<section class="more" id="rooms" aria-labelledby="mrh">
+  <div class="w"><p class="ichap reveal">More rooms</p><h2 class="ihead reveal" id="mrh">Three more rooms,<br>from day into night.</h2></div>
+  <figure class="mr reveal">
+    <div class="mrimg"><img src="img/r-volakas-day.jpg?v=1" srcset="img/r-volakas-day-s.jpg?v=1 1344w, img/r-volakas-day.jpg?v=1 2400w" sizes="100vw" alt="A double-height living room in daylight, lit by the Volakas Chandelier, switched off." loading="lazy"><img class="mrn" src="img/r-volakas-night.jpg?v=1" srcset="img/r-volakas-night-s.jpg?v=1 1344w, img/r-volakas-night.jpg?v=1 2400w" sizes="100vw" alt="" loading="lazy"></div>
+    <figcaption class="w"><span class="mrt"><i>4 pm</i><i>10 pm</i></span><b>A double-height living room</b><p>Thin discs of Volakas marble. By day they read as stone; at night the veins light up.</p><a href="product.html?id=volakas">Volakas Chandelier</a></figcaption>
+  </figure>
+  <figure class="mr reveal">
+    <div class="mrimg"><img src="img/r-lounge-day.jpg?v=1" srcset="img/r-lounge-day-s.jpg?v=1 1344w, img/r-lounge-day.jpg?v=1 2400w" sizes="100vw" alt="A reading lounge in daylight, lit by the Rattan Chandelier, switched off." loading="lazy"><img class="mrn" src="img/r-lounge-night.jpg?v=1" srcset="img/r-lounge-night-s.jpg?v=1 1344w, img/r-lounge-night.jpg?v=1 2400w" sizes="100vw" alt="" loading="lazy"></div>
+    <figcaption class="w"><span class="mrt"><i>10 am</i><i>9 pm</i></span><b>A reading lounge</b><p>Hand-woven cane petals on a brass hub. Switched on, the weave draws itself across the ceiling.</p><a href="product.html?id=rattan">Rattan Chandelier</a></figcaption>
+  </figure>
+  <figure class="mr reveal">
+    <div class="mrimg"><img src="img/r-bar-day.jpg?v=1" srcset="img/r-bar-day-s.jpg?v=1 1344w, img/r-bar-day.jpg?v=1 2400w" sizes="100vw" alt="A hotel bar in daylight, lit by the Leather Disc Chandelier, switched off." loading="lazy"><img class="mrn" src="img/r-bar-night.jpg?v=1" srcset="img/r-bar-night-s.jpg?v=1 1344w, img/r-bar-night.jpg?v=1 2400w" sizes="100vw" alt="" loading="lazy"></div>
+    <figcaption class="w"><span class="mrt"><i>5 pm</i><i>11 pm</i></span><b>A hotel bar</b><p>Discs of cognac leather on brass rods, hung low over the counter where the evening happens.</p><a href="product.html?id=leather-disc">Leather Disc Chandelier</a></figcaption>
+  </figure>
+</section>
 <section class="cosmos" id="collection" aria-labelledby="ch">
   <div class="ctitle">
     <h2 id="ch">Fifty-eight lights,<br>each made by hand.</h2>
@@ -100,7 +115,7 @@
 
 <section class="story" id="umer" aria-labelledby="mh">
   <div class="sstage">
-    <div class="sframe" id="sframe"><img src="u/umer.jpg" alt="Umer Khan in black and white, seated on a long wooden bench by a tall window in an empty panelled room." loading="lazy"></div>
+    <div class="sframe" id="sframe"><img src="u/umer.jpg?v=2" srcset="u/umer-s.jpg?v=2 1344w, u/umer.jpg?v=2 2496w" sizes="100vw" alt="Umer Khan in black and white, seated on a long wooden bench by a tall window in an empty panelled room." loading="lazy"></div>
     <div class="sleak" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="slines">
@@ -129,7 +144,7 @@
 </section>
 </main>
 <script src="light.js"></script>
-<script src="site.js?v=6"></script>
-<script src="home.js?v=7"></script>
+<script src="site.js?v=7"></script>
+<script src="home.js?v=9"></script>
 </body>
 </html>
