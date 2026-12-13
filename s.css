@@ -86,7 +86,7 @@ h2.disp{font-size:clamp(38px,6vw,88px);margin:0}
 /* ---- the room: Bocci-style. Full bleed, film grain, one huge light word, the camera pulling back ---- */
 .room{height:560svh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0b0a09;color:#f3eee6}
-.frame{position:absolute;inset:0;transform-origin:50% 26%;will-change:transform,filter}
+.frame{position:absolute;inset:0;transform-origin:50% 38%;will-change:transform,filter}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;opacity:0}
 .frame .amb[data-k="0"]{opacity:1}
 .frame .lamp{mix-blend-mode:plus-lighter}
@@ -265,3 +265,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ---- the chapter break between the hero and the room: the hero's cord carries on down the page ---- */
+.intro{position:relative;text-align:center;padding:clamp(150px,22vh,240px) var(--gut) clamp(110px,16vh,180px);background:var(--bg)}
+.icord{position:absolute;left:50%;top:0;width:1px;height:clamp(110px,17vh,190px);background:linear-gradient(var(--line),var(--ink));opacity:.5}
+.icord::after{content:"";position:absolute;left:-4px;bottom:-4px;width:9px;height:9px;border-radius:50%;background:var(--dot);box-shadow:0 0 18px 4px rgba(232,80,31,.35)}
+.ichap{margin:0 0 26px;font:500 13px/1 "Red Hat Display",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.ihead{margin:0;font:300 clamp(40px,6.2vw,96px)/1.02 "Red Hat Display",sans-serif;letter-spacing:-.035em}
+.isub{margin:30px auto 0;max-width:42ch;font-size:clamp(17px,1.4vw,19px);line-height:1.55}
