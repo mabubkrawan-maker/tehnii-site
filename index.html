@@ -9,10 +9,11 @@
 <meta name="theme-color" content="#f4f1ec">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Red+Hat+Display:wght@300;400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.dataset.mode=localStorage.getItem('tehnii-mode')||'day'</script>
-<link rel="stylesheet" href="s.css?v=8">
+<script>document.documentElement.dataset.mode=localStorage.getItem('tehnii-mode')||'day';if(sessionStorage.getItem('tehnii-seen'))document.documentElement.classList.add('seen')</script>
+<link rel="stylesheet" href="s.css?v=9">
 </head>
 <body>
+<div class="loader" aria-hidden="true"><i></i><b></b></div>
 <nav class="nav hide-logo" id="nav" aria-label="Main">
   <div class="rail"><button class="mode" id="mode" type="button" aria-label="Switch the lights"><i></i></button><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button><a class="logo" href="#top">tehnii</a></div>
   <div class="links" id="links">
@@ -46,7 +47,7 @@
       <img class="amb" data-k="1" src="img/d-2.jpg?v=4" alt="" loading="lazy">
       <img class="amb" data-k="2" src="img/d-3.jpg?v=4" alt="" loading="lazy">
       <img class="amb" data-k="3" src="img/d-4.jpg?v=4" alt="" loading="lazy">
-      <img class="lamp" id="lampA" src="img/d-lamp-dusk.jpg?v=4" alt="" loading="lazy">
+      <img class="lamp" id="lampA" src="img/d-lamp-dusk.jpg?v=5" alt="" loading="lazy">
       <img class="lamp" id="lampB" src="img/d-lamp-night.jpg?v=4" alt="" loading="lazy">
     </div>
     <div class="grain" aria-hidden="true"></div>
@@ -144,7 +145,7 @@
 </section>
 </main>
 <script src="light.js"></script>
-<script src="site.js?v=7"></script>
+<script src="site.js?v=8"></script>
 <script src="home.js?v=12"></script>
 </body>
 </html>

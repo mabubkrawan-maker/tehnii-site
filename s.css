@@ -109,6 +109,9 @@ h2.disp{font-size:clamp(38px,6vw,88px);margin:0}
 .rprog i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
 @media(max-width:700px){
   .rcap{bottom:auto;top:max(108px,calc(env(safe-area-inset-top) + 100px));right:var(--gut)}
+  /* the caption sits at the top on phones, over the bright midday wall: shade the top so it stays readable */
+  .stage::before{content:"";position:absolute;inset:0 0 auto;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.3) 55%,transparent)}
+  .rcap{text-shadow:0 1px 14px rgba(0,0,0,.45)}
   .dim{left:var(--gut);width:auto}
 }
 
@@ -284,3 +287,15 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .mrt i{font-style:normal;transition:color .4s}.mr.lit .mrt i+i,.mr:not(.lit) .mrt i:first-child{color:var(--dot)}
 @media(max-width:760px){.mrimg{height:auto;min-height:0;aspect-ratio:4/5}.mrimg img{object-position:50% 50%}
   .mr figcaption{grid-template-columns:1fr;padding-top:18px}.mr p,.mr figcaption a,.mrt{grid-column:1;grid-row:auto}.mrt{flex-direction:row;gap:14px}.mr figcaption a{justify-self:start}}
+
+/* loader: a pendant drops in and its bulb warms up while the page loads; once per visit */
+.loader{position:fixed;inset:0;z-index:200;background:var(--bg);transition:opacity .9s var(--ease) .15s,visibility 0s 1.05s}
+.loader i{position:absolute;left:50%;top:0;width:1px;height:calc(50% - 8px);background:var(--ink);opacity:.3;transform-origin:top;animation:ldw .9s var(--ease) both}
+.loader b{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--dot);
+  animation:ldb .5s var(--ease) .55s both,ldg 1.4s ease-in-out 1.05s infinite alternate;transition:box-shadow .9s var(--ease),background .9s}
+.loader.done{opacity:0;visibility:hidden}
+.loader.done b{animation:none;background:var(--warm);box-shadow:0 0 160px 70px rgba(255,185,120,.5)}
+html.seen .loader{display:none}
+@keyframes ldw{from{transform:scaleY(0)}}
+@keyframes ldb{from{opacity:0;transform:translateY(-14px)}}
+@keyframes ldg{from{box-shadow:0 0 0 0 rgba(255,185,120,0)}to{background:var(--warm);box-shadow:0 0 46px 16px rgba(255,185,120,.45)}}

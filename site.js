@@ -24,3 +24,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 window.reveal=el=>io.observe(el);
 document.querySelectorAll('.reveal').forEach(reveal);
 }
+
+// loader: lift it once the page has loaded, after at least a beat so the bulb can warm; never wait past 4s
+{const l=document.querySelector('.loader');
+ if(l&&!document.documentElement.classList.contains('seen')){
+   const go=()=>setTimeout(()=>{l.classList.add('done');sessionStorage.setItem('tehnii-seen','1')},Math.max(0,1300-performance.now()));
+   document.readyState==='complete'?go():addEventListener('load',go,{once:true});setTimeout(go,4000)}}
