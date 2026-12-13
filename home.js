@@ -90,7 +90,7 @@ function roomFrame(){
   // the camera starts close on the globes and pulls back; the day is washed out, the night is warm
   const z=L.still?1:lerp(1.75,1,ease(cl(p/.62)));
   frame.style.transform=`scale(${z})`;frame.style.filter=`saturate(${lerp(.5,1.08,cl(p/.6))}) contrast(1.06)`;
-  const pos=innerWidth<innerHeight?`${22+56*p}% 50%`:'50% 52%';imgs.forEach(i=>i.style.objectPosition=pos);
+  const pos=innerWidth<innerHeight?`${38+24*p}% 50%`:'50% 52%';imgs.forEach(i=>i.style.objectPosition=pos);
   rbar.style.transform=`scaleX(${p})`;
   const st=STEPS.filter(s=>p>=s[0]).pop();
   if(rword.textContent!==st[1]){rword.textContent=st[1];hr.textContent=st[2];line.textContent=st[3];rword.classList.remove('swap');void rword.offsetWidth;rword.classList.add('swap')}
