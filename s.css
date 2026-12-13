@@ -227,32 +227,6 @@ h2.disp{font-size:clamp(38px,6vw,88px);margin:0}
 footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:60px 0 40px;color:var(--mute);font-size:13px}
 
 /* ---- product page ---- */
-.pp{padding-top:120px}
-.phead{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2vw,32px);align-items:end;margin-bottom:clamp(40px,5vw,70px)}
-.phead .crumb{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.phead .crumb a{text-decoration:none}
-.phead h1{grid-column:1/9;font-size:clamp(46px,8vw,120px);margin:0}
-.phead .meta{grid-column:9/13;font-size:16px}
-.phead .meta p{margin:0 0 14px}
-.phead dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
-.phead dt{color:var(--mute)}.phead dd{margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;margin-top:22px;transition:background-color .8s,color .8s}
-.btn::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
-@media(max-width:860px){.phead h1,.phead .meta{grid-column:1/-1}}
-.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.4vw,20px)}
-.gal figure{margin:0;grid-column:span 6}
-.gal figure:first-child{grid-column:1/-1}
-.gal figure{display:flex;justify-content:center;background:var(--bg2);border-radius:3px}
-.gal img{width:100%;height:auto;max-height:92svh;object-fit:cover;border-radius:3px;filter:var(--img-filter)}
-.gal figure:first-child img{max-height:88svh}
-@media(max-width:700px){.gal figure{grid-column:1/-1}}
-.drawing{margin-top:clamp(60px,8vw,120px);display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
-.drawing img{grid-column:2/8;max-height:70svh;width:auto;margin:auto;filter:var(--draw-filter);mix-blend-mode:multiply}
-:root[data-mode="night"] .drawing img{mix-blend-mode:screen}
-.drawing p{grid-column:9/12;color:var(--mute)}
-@media(max-width:700px){.drawing img,.drawing p{grid-column:1/-1}}
-.more{margin-top:clamp(80px,10vw,140px)}
-.more h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:28px}
 .pn{display:flex;justify-content:space-between;gap:20px;margin-top:70px;padding-top:28px;border-top:1px solid var(--line)}
 .pn a{text-decoration:none;min-height:44px}
 .pn small{display:block;color:var(--mute);font-size:13px}
@@ -299,3 +273,92 @@ html.seen .loader{display:none}
 @keyframes ldw{from{transform:scaleY(0)}}
 @keyframes ldb{from{opacity:0;transform:translateY(-14px)}}
 @keyframes ldg{from{box-shadow:0 0 0 0 rgba(255,185,120,0)}to{background:var(--warm);box-shadow:0 0 46px 16px rgba(255,185,120,.45)}}
+
+/* what we do: the first thing after the name — made to order, at any scale */
+.what{position:relative;text-align:center;padding:clamp(120px,18vh,210px) var(--gut) clamp(110px,15vh,170px);background:var(--bg);transition:background-color .8s var(--ease)}
+.what .isub{max-width:48ch}
+.wscale{display:flex;align-items:center;gap:16px;max-width:1180px;margin:clamp(70px,10vh,110px) auto 22px;font:500 12px/1 "Red Hat Display",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.wscale i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),var(--ink));opacity:.5;position:relative}
+.wscale i::after{content:"";position:absolute;right:-1px;top:-3px;border:3.5px solid transparent;border-left:7px solid var(--ink);opacity:.8}
+/* the tiles grow left to right, so the row itself says "any scale" */
+.wrow{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:clamp(10px,1.4vw,20px);max-width:1180px;margin:0 auto;text-align:left}
+.wt{display:block;color:var(--ink);text-decoration:none;transition-delay:calc(var(--i)*70ms)}
+.wimg{display:block;overflow:hidden;border-radius:3px;background:var(--bg2);height:calc(clamp(150px,15vw,230px) * (1 + var(--i) * .3))}
+.wimg img{width:100%;height:100%;object-fit:cover;display:block;filter:var(--img-filter);transition:transform 1.2s var(--ease)}
+.wt:hover .wimg img,.wt:focus-visible .wimg img{transform:scale(1.05)}
+.wl{display:block;margin-top:12px;font-size:15px;line-height:1.3;font-weight:500}
+.wl b{display:block;margin-bottom:5px;font-size:12px;letter-spacing:.14em;color:var(--dot);font-weight:500}
+.why{max-width:1180px;margin:clamp(90px,13vh,150px) auto 0}
+.why ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);text-align:left;counter-reset:w}
+.why li{border-top:1px solid var(--line);padding-top:22px;counter-increment:w}
+.why li b{display:block;font:400 clamp(22px,2vw,28px)/1.15 "Red Hat Display",sans-serif;letter-spacing:-.02em}
+.why li b::before{content:"0" counter(w);display:block;margin-bottom:14px;font-size:12px;letter-spacing:.14em;color:var(--dot);font-weight:500}
+.why li p{margin:12px 0 0;font-size:16px;line-height:1.6}
+.wcta{margin:clamp(50px,7vh,80px) 0 0;display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}
+.wcta .btn{margin:0}
+.wlink{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;font-weight:500}
+@media(max-width:800px){
+  /* on phones the row scrolls sideways, still growing */
+  .wrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px;scrollbar-width:none}
+  .wrow::-webkit-scrollbar{display:none}
+  .wt{flex:0 0 58vw;scroll-snap-align:start}
+  .wimg{height:calc(46vw * (1 + var(--i) * .16))}
+  .why ol{grid-template-columns:1fr;gap:34px}
+  .why{text-align:left}.why .ichap{text-align:left}
+  .wcta{justify-content:flex-start}
+}
+@media(min-width:1001px){.what{padding-left:calc(var(--gut) + 64px)}}
+
+/* product page: photographs on the left, the piece's details held beside them */
+.pp{padding-top:clamp(90px,12vh,130px)}
+@media(min-width:1001px){.pp,.pp+.w{padding-left:calc(var(--gut) + 64px)}}
+.pd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,90px);align-items:start}
+.pgal{display:grid;gap:clamp(12px,1.4vw,20px)}
+.pgal figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:var(--bg2)}
+.pgal figure:first-child{aspect-ratio:auto;max-height:86svh}
+.pgal figure:first-child img{max-height:86svh}
+.pgal img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--img-filter)}
+.pgal figcaption{position:absolute;left:14px;bottom:12px;padding:5px 10px;border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;letter-spacing:.12em}
+.pinfo{position:sticky;top:clamp(90px,12vh,130px)}
+.crumb{display:flex;align-items:center;gap:12px;margin:0 0 28px;font:500 12px/1 "Red Hat Display",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:inherit;text-decoration:none}.crumb a:hover{color:var(--ink)}
+.crumb i{width:22px;height:1px;background:currentColor;opacity:.6}
+.pinfo h1{margin:0;font:300 clamp(40px,4.6vw,72px)/1.02 "Red Hat Display",sans-serif;letter-spacing:-.035em}
+.pdesc{margin:26px 0 0;max-width:38ch;font-size:clamp(17px,1.4vw,19px);line-height:1.55}
+.pinfo dl{margin:34px 0 0;border-top:1px solid var(--line)}
+.pinfo dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pinfo dt{color:var(--mute)}.pinfo dd{margin:0}
+.pinfo .btn{margin-top:34px}
+.pnote{margin:18px 0 0;max-width:36ch;font-size:14px;line-height:1.55;color:var(--mute)}
+.pdraw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,90px);align-items:center;margin-top:clamp(90px,12vh,150px);padding:clamp(40px,5vw,80px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pdraw figure{margin:0;display:flex;justify-content:center}
+.pdraw img{display:block;max-width:100%;max-height:62svh;width:auto;filter:var(--draw-filter);mix-blend-mode:multiply}
+:root[data-mode="night"] .pdraw img{mix-blend-mode:screen}
+.pdq{margin:0;max-width:30ch;font:300 clamp(24px,2.2vw,32px)/1.3 "Red Hat Display",sans-serif;letter-spacing:-.015em}
+.prel{margin-top:clamp(90px,12vh,150px)}
+.prh{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.prh h2{margin:0;font:300 clamp(30px,3.2vw,48px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.03em}
+.prow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px) clamp(12px,1.4vw,20px)}
+.ptile{color:var(--ink);text-decoration:none}
+.pti{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:var(--bg2)}
+.pti img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--img-filter);transition:transform 1.2s var(--ease)}
+.ptile:hover .pti img,.ptile:focus-visible .pti img{transform:scale(1.05)}
+.ptn{display:block;margin-top:12px;font-size:15px;font-weight:500}
+.pn b{font:300 clamp(20px,2.2vw,30px)/1.15 "Red Hat Display",sans-serif;letter-spacing:-.02em}
+@media(max-width:860px){
+  .pp{padding-top:96px}
+  .pd,.pdraw{grid-template-columns:1fr}
+  .pinfo{position:static}
+  /* photos swipe sideways on phones, the details follow */
+  .pgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut) * -1);padding:0 var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .pgal::-webkit-scrollbar{display:none}
+  .pgal figure,.pgal figure:first-child{flex:0 0 86%;aspect-ratio:4/5;max-height:none;scroll-snap-align:start}
+  .pgal figure:only-child{flex-basis:100%}
+  .pgal figure:first-child img{max-height:none}
+  .prow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut) * -1);padding:0 var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .prow::-webkit-scrollbar{display:none}
+  .ptile{flex:0 0 58%;scroll-snap-align:start}
+}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;margin-top:22px;transition:background-color .8s,color .8s}
+.btn::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.pinfo .btn{margin-top:34px}.wcta .btn{margin:0}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Red+Hat+Display:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.dataset.mode=localStorage.getItem('tehnii-mode')||'day';if(sessionStorage.getItem('tehnii-seen'))document.documentElement.classList.add('seen')</script>
-<link rel="stylesheet" href="s.css?v=9">
+<link rel="stylesheet" href="s.css?v=14">
 </head>
 <body>
 <div class="loader" aria-hidden="true"><i></i><b></b></div>
@@ -29,19 +29,23 @@ fetch('products.json').then(r=>r.json()).then(P=>{
   const id=new URLSearchParams(location.search).get('id'),i=Math.max(0,P.findIndex(x=>x.id===id)),x=P[i];
   const prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length],esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.title=`${x.name} · tehnii`;
-  const rel=P.filter(y=>y.family===x.family&&y.id!==x.id).slice(0,12);
+  const rel=P.filter(y=>y.family===x.family&&y.id!==x.id).slice(0,8);
   const mail=`mailto:mukhan.kp@gmail.com?subject=${encodeURIComponent('Enquiry: '+x.name)}`;
+  const n=x.images.length;
   document.getElementById('pp').innerHTML=`
-  <header class="phead">
-    <p class="crumb"><a href="index.html#collection">Collection</a> · ${esc(x.family)}</p>
-    <h1 class="disp reveal">${esc(x.name)}</h1>
-    <div class="meta reveal"><p>${esc(x.desc)}</p>
-      <dl>${x.materials?`<dt>Materials</dt><dd>${esc(x.materials)}</dd>`:''}${x.finishes?`<dt>Finishes</dt><dd>${esc(x.finishes)}</dd>`:''}<dt>Made</dt><dd>To order, by hand</dd></dl>
-      <a class="btn" href="${mail}">Enquire about this piece</a></div>
-  </header>
-  <section class="gal" aria-label="Photographs">${x.images.map((im,k)=>`<figure class="reveal"><img src="${im.src}" width="${im.w}" height="${im.h}" style="max-width:min(100%,${Math.round(im.w*1.4)}px)" alt="${k?'':esc(x.name)}" ${k?'loading="lazy"':''}></figure>`).join('')}</section>
-  ${x.drawing?`<section class="drawing reveal" aria-label="Drawing"><img src="${x.drawing}" alt="Umer Khan's drawing of the ${esc(x.name)}" loading="lazy"><p>Drawn by Umer Khan before the first cut. Every tehnii piece begins on paper and is built to the drawing.</p></section>`:''}
-  ${rel.length?`<section class="more"><h2 class="disp">More ${esc(x.family.toLowerCase())}</h2><div class="grid">${rel.map(y=>`<a class="tile" href="product.html?id=${y.id}"><div class="ph"><img src="${y.thumb}" alt="" loading="lazy"></div><span>${esc(y.name)}</span></a>`).join('')}</div></section>`:''}
+  <article class="pd">
+    <div class="pgal" aria-label="Photographs" tabindex="0">${x.images.map((im,k)=>`<figure><img src="${im.src}" width="${im.w}" height="${im.h}" alt="${k?esc(x.name)+', another view':esc(x.name)}" ${k?'loading="lazy"':'fetchpriority="high"'}>${n>1?`<figcaption>${String(k+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</figcaption>`:''}</figure>`).join('')}</div>
+    <aside class="pinfo">
+      <p class="crumb"><a href="index.html#collection">Collection</a><i></i>${esc(x.family)}</p>
+      <h1>${esc(x.name)}</h1>
+      <p class="pdesc">${esc(x.desc)}</p>
+      <dl>${x.materials?`<div><dt>Materials</dt><dd>${esc(x.materials)}</dd></div>`:''}${x.finishes?`<div><dt>Finishes</dt><dd>${esc(x.finishes)}</dd></div>`:''}<div><dt>Made</dt><dd>To order, by hand</dd></div></dl>
+      <a class="btn" href="${mail}">Enquire about this piece</a>
+      <p class="pnote">Every tehnii piece is made to order. Size, finish and material can be drawn for your space.</p>
+    </aside>
+  </article>
+  ${x.drawing?`<section class="pdraw reveal" aria-label="Drawing"><figure><img src="${x.drawing}" alt="Umer Khan's drawing of the ${esc(x.name)}" loading="lazy"></figure><div><p class="ichap">The drawing</p><p class="pdq">Drawn by Umer Khan before the first cut. Every tehnii piece begins on paper and is built to the drawing.</p></div></section>`:''}
+  ${rel.length?`<section class="prel"><div class="prh"><h2>More ${esc(x.family.toLowerCase())}</h2><a class="wlink" href="index.html#collection">The whole collection</a></div><div class="prow">${rel.map(y=>`<a class="ptile reveal" href="product.html?id=${y.id}"><span class="pti"><img src="${y.thumb}" alt="" loading="lazy"></span><span class="ptn">${esc(y.name)}</span></a>`).join('')}</div></section>`:''}
   <nav class="pn" aria-label="Other pieces"><a href="product.html?id=${prev.id}"><small>Previous</small><b>${esc(prev.name)}</b></a><a href="product.html?id=${next.id}" style="text-align:right"><small>Next</small><b>${esc(next.name)}</b></a></nav>`;
   document.querySelectorAll('#pp .reveal').forEach(reveal);
 });
