@@ -24,11 +24,11 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const q=at(e),now=performa
   v={x:(q.x-drag.q.x)/dt*.6,y:(q.y-drag.q.y)/dt*.6};drag={q,t:now}});
 const release=()=>{if(!drag)return;drag=null;
   // a long pull is the switch, like the cord on an old pendant
-  if(Math.hypot(p.x-home.x,p.y+10)>R+48){setMode(root.dataset.mode==='night'?'day':'night');pulled=true;pull.style.opacity=0}};
+  if(Math.hypot(p.x-home.x,p.y+10)>R+48){setMode(root.dataset.mode==='night'?'day':'night');pulled=true;pull&&(pull.style.opacity=0)}};
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
 addEventListener('tehnii-mode',e=>{if(e.detail==='night')flick=performance.now()});
 // keyboard: the canvas is decorative, so the hint itself is the switch
-pull.tabIndex=0;pull.setAttribute('role','button');pull.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode(root.dataset.mode==='night'?'day':'night')}};
+if(pull){pull.tabIndex=0;pull.setAttribute('role','button');pull.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode(root.dataset.mode==='night'?'day':'night')}};}
 
 function heroFrame(t){
   const c=cv.getContext('2d'),dt=Math.min(.033,(t-last)/1000),s=(t-t0)/1000;last=t;

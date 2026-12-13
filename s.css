@@ -22,44 +22,37 @@ a{color:inherit}
 h2.disp{font-size:clamp(38px,6vw,88px);margin:0}
 .lede{font-size:clamp(17px,1.5vw,20px);max-width:44ch;color:var(--mute);margin:20px 0 0}
 
-/* ---- the morphing navigation: a full-width bar at the top, a floating pill once you scroll,
-        and on phones the pill opens out into the menu ---- */
-.nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);
-  width:calc(100% - 2*var(--gut) + 28px);height:58px;padding:0 14px;border-radius:30px;
-  display:flex;align-items:center;justify-content:space-between;gap:28px;overflow:hidden;
-  background:transparent;border:1px solid transparent;
-  transition:width .7s var(--ease),height .7s var(--ease),top .7s var(--ease),border-radius .7s var(--ease),background-color .5s,border-color .5s,box-shadow .5s}
-.nav.float{width:min(560px,calc(100% - 24px));top:12px;background:var(--glass);border-color:var(--line);
+/* ---- the navigation: a glass rail down the left edge; Menu pulls a panel out from the left.
+        On narrower screens the rail folds into a small pill at the top left. ---- */
+.rail{position:fixed;z-index:52;left:16px;top:16px;bottom:16px;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:8px 0 20px;border-radius:30px;background:var(--glass);border:1px solid var(--line);
   -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 40px rgba(0,0,0,.08)}
-.nav.hide-logo .logo,.nav.hide-logo .mode{opacity:0;pointer-events:none}
-.mode{transition:opacity .5s}
-.logo{font:700 21px "League Spartan",sans-serif;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;transition:opacity .5s}
-.mode{width:44px;height:44px;margin:-14px -12px 0 -14px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.logo{font:700 21px "League Spartan",sans-serif;letter-spacing:-.02em;text-decoration:none;writing-mode:vertical-rl;transform:rotate(180deg);min-width:44px;display:inline-flex;align-items:center;transition:opacity .5s}
+.nav.hide-logo .logo{opacity:0;pointer-events:none}
+.mode{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .mode i{width:8px;height:8px;border-radius:50%;background:var(--dot);transition:box-shadow .6s,background .6s}
 :root[data-mode="night"] .mode i{background:#ffd7a8;box-shadow:0 0 6px 2px rgba(255,170,90,.9),0 0 18px 6px rgba(232,80,31,.45)}
-.links{display:flex;gap:clamp(18px,2.4vw,36px);font-size:15px}
-.links a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;position:relative;opacity:.78;transition:opacity .3s}
-.links a:hover,.links a[aria-current]{opacity:1}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.links a:hover::after{transform:scaleX(1)}
-.menu{display:none;border:0;background:none;color:inherit;font:500 15px "Red Hat Display",sans-serif;min-height:44px;padding:0 4px;cursor:pointer}
-@media(max-width:760px){
-  .links{display:none}.menu{display:block}
-  .nav.float{width:min(240px,calc(100% - 24px))}
-  .nav.open{width:calc(100% - 24px);height:calc(100svh - 24px);top:12px;border-radius:26px;background:var(--bg);border-color:var(--line);
-    flex-direction:column;align-items:stretch;justify-content:flex-start;padding:7px 18px 28px}
-  .nav.open .bar{min-height:44px}
-  .nav.open .menu{position:absolute;right:18px;top:7px}
-  .nav.open .links{display:flex;flex-direction:column;gap:2px;margin-top:auto}
-  .nav.open .links a{font:700 clamp(40px,12vw,56px)/1.05 "League Spartan",sans-serif;letter-spacing:-.03em;opacity:0;animation:rise .6s var(--ease) forwards}
-  .nav.open .links a:nth-child(2){animation-delay:.06s}.nav.open .links a:nth-child(3){animation-delay:.12s}.nav.open .links a:nth-child(4){animation-delay:.18s}
+.menu{border:0;background:none;color:inherit;cursor:pointer;font:500 13px "Red Hat Display",sans-serif;letter-spacing:.22em;text-transform:uppercase;
+  writing-mode:vertical-rl;transform:rotate(180deg);min-width:44px;padding:14px 0}
+.links{position:fixed;z-index:51;left:0;top:0;bottom:0;width:min(560px,100vw);padding:clamp(80px,14vh,150px) 48px 44px 124px;background:var(--bg);
+  display:flex;flex-direction:column;justify-content:space-between;transform:translateX(-102%);transition:transform .8s var(--ease);box-shadow:20px 0 60px rgba(0,0,0,.12);overflow:auto}
+.nav.open .links{transform:none}
+.lk{margin:0;display:flex;flex-direction:column}
+.lk a{font:700 clamp(46px,5.4vw,76px)/1.06 "League Spartan",sans-serif;letter-spacing:-.035em;text-decoration:none;opacity:0;transform:translateX(-30px);
+  transition:opacity .5s,transform .8s var(--ease),color .3s}
+.nav.open .lk a{opacity:1;transform:none}
+.nav.open .lk a:nth-child(1){transition-delay:.15s}.nav.open .lk a:nth-child(2){transition-delay:.21s}.nav.open .lk a:nth-child(3){transition-delay:.27s}.nav.open .lk a:nth-child(4){transition-delay:.33s}
+.lk a:hover,.lk a[aria-current]{color:var(--dot)}
+.lc{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.lc a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center;opacity:.8}.lc a:hover{opacity:1}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(10,9,8,.4);opacity:0;pointer-events:none;transition:opacity .6s}
+.nav.open .scrim{opacity:1;pointer-events:auto}
+@media(max-width:1000px){
+  .rail{bottom:auto;top:12px;left:12px;width:auto;height:52px;flex-direction:row;gap:6px;padding:0 10px 0 18px}
+  .logo,.menu{writing-mode:horizontal-tb;transform:none}.logo{order:-1;min-height:44px}.menu{padding:0 8px;min-height:44px}
+  .links{padding:96px 28px 36px}
+  .nav.hide-logo .logo{display:none}
 }
-.bar{display:flex;align-items:center}
-/* over the hero photograph the links sit in their own frosted pill, so they read on the bright wall */
-.nav:not(.float):not(.open) .links,.nav:not(.float):not(.open) .menu{background:var(--glass);border:1px solid var(--line);border-radius:30px;padding:0 22px;
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 6px 24px rgba(0,0,0,.06)}
-.nav:not(.float):not(.open) .links a{opacity:.92}
-.nav:not(.float):not(.open) .menu{padding:0 18px}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* ---- hero ---- */
@@ -73,7 +66,7 @@ h2.disp{font-size:clamp(38px,6vw,88px);margin:0}
 @keyframes hzoom{from{transform:scale(1.08);opacity:0}22%{opacity:1}to{transform:none;opacity:1}}
 @media(max-aspect-ratio:1/1){.hbg img{object-position:68% 50%}.hbg::before{content:"";position:absolute;inset:0 0 auto;height:52%;z-index:1;background:linear-gradient(var(--bg) 0,var(--bg) 28%,transparent);opacity:.82;transition:background .8s}}
 @media(prefers-reduced-motion:reduce){.hbg{animation:none}}
-.hline{position:absolute;left:0;right:0;text-align:center;padding:0 24px;margin:0;font-size:clamp(17px,1.45vw,20px);font-weight:500;color:var(--ink);text-shadow:0 0 24px var(--bg),0 0 8px var(--bg);opacity:0;transition:opacity 1.4s ease .2s}
+.hline{position:absolute;left:0;right:0;text-align:center;padding:0 24px;margin:0;font:italic 400 clamp(32px,3.8vw,62px)/1 "Instrument Serif",serif;letter-spacing:-.01em;color:var(--ink);text-shadow:0 0 30px var(--bg);opacity:0;transition:opacity 1.4s ease .2s}
 .hero.ready .hline,.hero.ready .hfoot{opacity:1}
 .hfoot{position:absolute;left:var(--gut);right:var(--gut);bottom:max(26px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;font-size:14px;font-weight:500;color:var(--ink);text-shadow:0 0 18px var(--bg);opacity:0;transition:opacity 1.4s ease .6s}
 .hfoot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:flex-end}
@@ -273,3 +266,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .ichap{margin:0 0 26px;font:500 13px/1 "Red Hat Display",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .ihead{margin:0;font:300 clamp(40px,6.2vw,96px)/1.02 "Red Hat Display",sans-serif;letter-spacing:-.035em}
 .isub{margin:30px auto 0;max-width:42ch;font-size:clamp(17px,1.4vw,19px);line-height:1.55}
+
+/* the serif voice: the hero byline and the chapter headings */
+.ihead,.fcap h2{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.02em}
+.ihead em,.fcap h2 em{font-style:italic}

@@ -7,19 +7,22 @@
 <title>tehnii · a piece from the collection</title>
 <meta name="theme-color" content="#f4f1ec">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Red+Hat+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=League+Spartan:wght@700&family=Red+Hat+Display:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.dataset.mode=localStorage.getItem('tehnii-mode')||'day'</script>
-<link rel="stylesheet" href="s.css">
+<link rel="stylesheet" href="s.css?v=4">
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Main">
-  <span class="bar"><a class="logo" href="index.html">tehnii</a><button class="mode" id="mode" type="button" aria-label="Switch the lights"><i></i></button></span>
-  <div class="links" id="links"><a href="index.html#room">Rooms</a><a href="index.html#collection" aria-current="page">Collection</a><a href="index.html#studio">Studio</a><a href="index.html#enquire">Enquire</a></div>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="rail"><button class="mode" id="mode" type="button" aria-label="Switch the lights"><i></i></button><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button><a class="logo" href="index.html">tehnii</a></div>
+  <div class="links" id="links">
+    <p class="lk"><a href="index.html#room">Rooms</a><a href="index.html#collection" aria-current="page">Collection</a><a href="index.html#studio">Studio</a><a href="index.html#enquire">Enquire</a></p>
+    <div class="lc"><a href="mailto:mukhan.kp@gmail.com">mukhan.kp@gmail.com</a><a href="tel:+923410396679">+92 341 0396679</a><a href="https://www.instagram.com/tehniiproducts/" rel="noopener">@tehniiproducts</a></div>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
 </nav>
 <main class="pp w" id="pp"></main>
 <div class="w"><footer><span>tehnii · Lamps, furniture and lifestyle products</span><span>Designed and built by Umer Khan</span></footer></div>
-<script src="site.js"></script>
+<script src="site.js?v=4"></script>
 <script>
 fetch('products.json').then(r=>r.json()).then(P=>{
   const id=new URLSearchParams(location.search).get('id'),i=Math.max(0,P.findIndex(x=>x.id===id)),x=P[i];

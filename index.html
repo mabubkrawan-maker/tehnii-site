@@ -8,15 +8,18 @@
 <meta name="description" content="tehnii designs and builds custom lamps, chandeliers and light installations by hand. Fifty-eight pieces in wood, brass, steel, marble, leather and textile, by Umer Khan.">
 <meta name="theme-color" content="#f4f1ec">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Red+Hat+Display:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=League+Spartan:wght@700&family=Red+Hat+Display:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.dataset.mode=localStorage.getItem('tehnii-mode')||'day'</script>
-<link rel="stylesheet" href="s.css">
+<link rel="stylesheet" href="s.css?v=4">
 </head>
 <body>
 <nav class="nav hide-logo" id="nav" aria-label="Main">
-  <span class="bar"><a class="logo" href="#top">tehnii</a><button class="mode" id="mode" type="button" aria-label="Switch the lights"><i></i></button></span>
-  <div class="links" id="links"><a href="#room">Rooms</a><a href="#collection">Collection</a><a href="#studio">Studio</a><a href="#enquire">Enquire</a></div>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="rail"><button class="mode" id="mode" type="button" aria-label="Switch the lights"><i></i></button><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button><a class="logo" href="#top">tehnii</a></div>
+  <div class="links" id="links">
+    <p class="lk"><a href="#room">Rooms</a><a href="#collection">Collection</a><a href="#studio">Studio</a><a href="#enquire">Enquire</a></p>
+    <div class="lc"><a href="mailto:mukhan.kp@gmail.com">mukhan.kp@gmail.com</a><a href="tel:+923410396679">+92 341 0396679</a><a href="https://www.instagram.com/tehniiproducts/" rel="noopener">@tehniiproducts</a></div>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
 </nav>
 
 <main>
@@ -26,13 +29,8 @@
     <img id="hnight" src="img/hero-night.jpg" srcset="img/hero-night-s.jpg 1344w, img/hero-night.jpg 2400w" sizes="100vw" alt="">
   </div>
   <canvas id="hc" aria-hidden="true"></canvas>
-  <h1 class="sr">tehnii, custom lamps and light installations</h1>
-  <p class="hline" id="hline">Custom lamps and light installations,<br>designed and built by hand by Umer Khan.</p>
-  <div class="hfoot">
-    <span class="pull" id="pull">Pull the cord</span>
-    <a class="scrollcue" href="#room">Spend a day in a room</a>
-    <a href="#collection">58 pieces, three families</a>
-  </div>
+  <h1 class="sr">tehnii by Umer Khan, custom lamps and light installations</h1>
+  <p class="hline" id="hline">by Umer Khan</p>
 </section>
 
 <section class="intro" aria-label="Chapter one">
@@ -91,7 +89,7 @@
   <div class="w">
     <ol class="proc">
       <li class="reveal"><figure><video class="loop" src="w/r/cut.mp4" poster="w/r/cut.jpg" muted loop playsinline preload="none" aria-label="A craftsman feeding a long steel sheet into a guillotine shear."></video><figcaption><b>01</b> Cut<small>Steel and brass sheet, cut to the drawing.</small></figcaption></figure></li>
-      <li class="reveal"><figure><img src="w/r/weld.jpg" alt="Two craftsmen welding a lamp frame, sparks lighting their hands." loading="lazy"><figcaption><b>02</b> Weld<small>Frames joined and dressed by hand.</small></figcaption></figure></li>
+      <li class="reveal"><figure><video class="loop" src="w/r/weld-close.mp4" poster="w/r/weld-close.jpg" muted loop playsinline preload="none" aria-label="Close up: two craftsmen welding a lamp frame, sparks lighting their hands."></video><figcaption><b>02</b> Weld<small>Frames joined and dressed by hand.</small></figcaption></figure></li>
       <li class="reveal"><figure><video class="loop" src="w/r/shades.mp4" poster="w/r/shades.jpg" muted loop playsinline preload="none" aria-label="Stacks of hand-spun metal shades on the workshop floor."></video><figcaption><b>03</b> Spin<small>Shades spun on the lathe, before finishing.</small></figcaption></figure></li>
       <li class="reveal"><figure><video class="loop" src="w/r/leather.mp4" poster="w/r/leather.jpg" muted loop playsinline preload="none" aria-label="Hands fitting a metal hub into a leather-wrapped ring."></video><figcaption><b>04</b> Finish<small>Leather, brass and wood, fitted by hand.</small></figcaption></figure></li>
       <li class="reveal"><figure><img src="w/r/crates.jpg" alt="Wooden crates stencilled tehnii, ready to ship." loading="lazy"><figcaption><b>05</b> Deliver<small>Crated in the workshop, installed on site.</small></figcaption></figure></li>
@@ -131,7 +129,7 @@
 </section>
 </main>
 <script src="light.js"></script>
-<script src="site.js"></script>
-<script src="home.js?v=2"></script>
+<script src="site.js?v=4"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>
