@@ -26,7 +26,7 @@ const release=()=>{if(!drag)return;drag=null;
   // a long pull is the switch, like the cord on an old pendant
   if(Math.hypot(p.x-home.x,p.y+10)>R+48){setMode(root.dataset.mode==='night'?'day':'night');pulled=true;pull&&(pull.style.opacity=0)}};
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
-addEventListener('tehnii-mode',e=>{if(e.detail==='night')flick=performance.now()});
+
 // keyboard: the canvas is decorative, so the hint itself is the switch
 if(pull){pull.tabIndex=0;pull.setAttribute('role','button');pull.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode(root.dataset.mode==='night'?'day':'night')}};}
 
@@ -43,10 +43,10 @@ function heroFrame(t){
     v.x*=.994;v.y*=.994;if(L.still){p={x:ax,y:ay+R};v={x:0,y:0}}}
   // day to night, and the bulb's warm-up when the lights go off
   const mt=root.dataset.mode==='night'?1:0;m+=(mt-m)*Math.min(1,dt*3.2);
-  const on=flick?L.warm((t-flick)/900):1,bt=lerp(.55,1,m)*(m>.5?on:1);b+=(bt*cl((s-.6)/.9)-b)*Math.min(1,dt*8);
+  const bt=lerp(.55,1,m);b+=(bt*cl((s-.6)/.9)-b)*Math.min(1,dt*8);
   const K=L.dimK(b);
 
-  c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);hnight.style.opacity=m*(m>.5?on:1);
+  c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);hnight.style.opacity=m;
   const Rv=Math.hypot(W,H);
   // at night the bulb adds its own warm pool over the photograph
   if(m>0){c.globalCompositeOperation='lighter';L.pool(c,p.x,p.y,Rv*.5,K,.3*b*m,1,1,.16)}

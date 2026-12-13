@@ -267,3 +267,4 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .ihead{margin:0;font:300 clamp(40px,6.2vw,96px)/1.02 "Red Hat Display",sans-serif;letter-spacing:-.035em}
 .isub{margin:30px auto 0;max-width:42ch;font-size:clamp(17px,1.4vw,19px);line-height:1.55}
 
+::view-transition-old(root),::view-transition-new(root){animation-duration:.9s;animation-timing-function:ease}

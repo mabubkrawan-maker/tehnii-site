@@ -1,7 +1,9 @@
 // shared by every page: day and night, the morphing nav, and gentle reveals
 {
 const root=document.documentElement,nav=document.getElementById('nav'),menu=document.getElementById('menu');
-window.setMode=m=>{root.dataset.mode=m;localStorage.setItem('tehnii-mode',m);
+// the whole page crossfades between day and night instead of snapping
+window.setMode=m=>{if(root.dataset.mode&&root.dataset.mode!==m&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.startViewTransition(()=>applyMode(m));return}applyMode(m)};
+const applyMode=m=>{root.dataset.mode=m;localStorage.setItem('tehnii-mode',m);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',m==='night'?'#0f0e0c':'#f4f1ec');
   dispatchEvent(new CustomEvent('tehnii-mode',{detail:m}))};
 setMode(root.dataset.mode);
